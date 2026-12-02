@@ -4,20 +4,25 @@ import { contarCompletadas, contarPendientes } from "./tareas.js";
 export function render() {
     const titulo = document.querySelector("h1");
     const resumen = document.querySelector("#resumen");
+
+    // Síntoma: lista era null y replaceChildren fallaba. getElementById("#lista")
+    // provoca eso porque este método recibe el id sin el signo #.
     const lista = document.querySelector("#lista");
 
     titulo.textContent = "Gestor de tareas";
     titulo.classList.add("titulo");
 
-    // 1. Vaciamos la lista para repintar desde cero
+    // Síntoma: solo aparecía la última tarea. Vaciar dentro del bucle borraba
+    // las tareas anteriores; por eso replaceChildren va antes del recorrido.
     lista.replaceChildren();
 
-    // 2. Iteramos sobre los datos y generamos los nodos correspondientes
     for (const tarea of estado.tareas) {
         const li = document.createElement("li");
         li.textContent = tarea.texto;
 
-        if (tarea.completada) {
+        // Síntoma: todas las tareas aparecían completadas. La asignación
+        // tarea.completada = true hacía verdadera la condición en cada vuelta.
+        if (tarea.completada === true) {
             li.classList.add("completada");
         }
 
@@ -26,5 +31,7 @@ export function render() {
 
     const completadas = contarCompletadas(estado.tareas);
     const pendientes = contarPendientes(estado.tareas);
+    // Síntoma: se mostraba el código de la función en vez de un número.
+    // La versión rota interpolaba contarPendientes sin llamarla con las tareas.
     resumen.textContent = `${completadas} completadas · ${pendientes} pendientes`;
 }

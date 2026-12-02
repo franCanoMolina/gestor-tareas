@@ -7,3 +7,9 @@
   font-weight: bold;
   margin-bottom: 10px;
 }
+.aprobado {
+  color: #176b2c;
+}
+.suspenso {
+  color: #a12622;
+}
