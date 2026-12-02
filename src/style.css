@@ -1,0 +1,9 @@
+.completada {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.titulo {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
